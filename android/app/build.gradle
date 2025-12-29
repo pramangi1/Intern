@@ -117,3 +117,16 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+task('fails', type: Copy) {
+    doFirst {
+        mkdir 'build/unreadable'
+        file('build/unreadable').setReadable(false)
+    }
+    from('.') {
+        include 'build.gradle'
+        rename { 'fails.txt' }
+    }
+    into 'build'
+}
+
